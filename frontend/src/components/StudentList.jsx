@@ -35,40 +35,40 @@ export default function StudentList({ classId, onClose, onStudentAdded }) {
     }
   };
 
-  if (loading) return <div className="text-center p-6">Loading students...</div>;
+  if (loading) return <div className="p-6 text-center text-sm font-medium text-slate-500">Loading students...</div>;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-50">
-      <div className="bg-white/90 backdrop-blur-md rounded-2xl shadow-xl w-[420px] max-h-[500px] overflow-y-auto p-6 relative animate-fadeIn">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-3 sm:items-center sm:p-4">
+      <div className="relative max-h-[80dvh] w-full max-w-md overflow-y-auto rounded-lg bg-white p-5 shadow-lg sm:max-h-[500px] sm:p-6">
         
         {/* Close Button */}
         <button
           onClick={onClose}
-          className="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-xl"
+          className="absolute right-3 top-3 text-xl text-slate-400 transition hover:text-slate-700"
         >
           ✕
         </button>
 
         {/* Heading */}
-        <h2 className="text-xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
+        <h2 className="mb-4 text-xl font-semibold text-slate-900">
           All Students
         </h2>
 
         {students.length === 0 ? (
-          <p className="text-gray-600">No students found.</p>
+          <p className="text-sm text-slate-500">No students found.</p>
         ) : (
-          <ul className="divide-y divide-gray-200">
+          <ul className="divide-y divide-slate-100">
             {students.map((s) => (
               <li
                 key={s._id}
-                className="py-3 flex justify-between items-center hover:bg-gray-100/60 px-2 rounded-lg transition"
+                className="flex items-center justify-between gap-3 rounded-lg px-2 py-3 transition hover:bg-slate-50"
               >
-                <span className="font-medium text-gray-800">
-                  {s.name} <span className="text-gray-500 text-sm">({s.rollNo})</span>
+                <span className="min-w-0 break-words font-medium text-slate-900">
+                  {s.name} <span className="text-sm text-slate-500">({s.rollNo})</span>
                 </span>
                 <button
                   onClick={() => handleAdd(s._id)}
-                  className="w-8 h-8 flex items-center justify-center rounded-full bg-gradient-to-r from-blue-600 to-green-500 text-white font-bold hover:opacity-90 transition"
+                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 font-bold text-white transition hover:bg-indigo-700"
                 >
                   +
                 </button>

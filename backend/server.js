@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 const morgan = require("morgan");
@@ -14,10 +15,9 @@ const studentRoutes = require("./routes/student.js");
 const classRoutes = require("./routes/class.js");
 const attendanceRoutes = require("./routes/attendance");
 const attendanceSessionRoutes = require("./routes/attendanceSession");
+const agentRoutes = require("./routes/agent");
 
 
-
-require("dotenv").config();
 
 const app = express();
 app.use(express.json());
@@ -25,10 +25,39 @@ app.use(morgan("dev"));
 
 app.use(cookieParser());
 
+const defaultAllowedOrigins = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+];
+
+const envAllowedOrigins = [
+  process.env.FRONTEND_URL,
+  ...(process.env.FRONTEND_URLS || "").split(","),
+]
+  .filter(Boolean)
+  .map((origin) => origin.trim().replace(/\/$/, ""));
+
+const allowedOrigins = [...new Set([...defaultAllowedOrigins, ...envAllowedOrigins])];
+
+const localNetworkOrigin =
+  /^https?:\/\/(localhost|127\.0\.0\.1|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?$/;
+
 app.use(
   cors({
-    origin: "https://chronomark-frontend.netlify.app", // my frontend origin
-    credentials: true, //  allow cookies & credentials
+    origin(origin, callback) {
+      if (!origin) return callback(null, true);
+
+      const normalizedOrigin = origin.replace(/\/$/, "");
+      if (
+        allowedOrigins.includes(normalizedOrigin) ||
+        (process.env.NODE_ENV !== "production" && localNetworkOrigin.test(normalizedOrigin))
+      ) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked origin: ${origin}`));
+    },
+    credentials: true,
   })
 );
 
@@ -67,6 +96,7 @@ app.use("/api/students", studentRoutes);
 app.use("/api/classes", classRoutes);
 app.use("/api/attendance", attendanceRoutes);
 app.use("/api/attendance", attendanceSessionRoutes);
+app.use("/api/agent", agentRoutes);
 
 // app.get("/health", (req, res) => {
 //   res.json({ status: "ok", message: "Backend running fine" });

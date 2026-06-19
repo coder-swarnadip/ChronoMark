@@ -34,19 +34,19 @@ export default function ViewAttendance() {
   }, [selectedClass, date]);
  const navigate = useNavigate();
   return (
-    <div className="min-h-screen flex items-start justify-center p-6">
-      <div className="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-2xl shadow-xl p-8 border border-gray-200">
+    <div className="flex min-h-screen items-start justify-center py-6 sm:py-8">
+      <div className="w-full max-w-4xl rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-8">
 
-        <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+        <div className="mb-6 grid gap-3 border-b border-slate-200 pb-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
           <button
             onClick={() => navigate(-1)}
-            className="flex items-center text-gray-600 hover:text-indigo-600 transition"
+            className="flex items-center text-sm font-semibold text-slate-600 transition hover:text-indigo-600"
           >
             <FaArrowLeft className="mr-2" />
             <span className="font-semibold">Back</span>
           </button>
           {/* Header */}
-          <h1 className="text-2xl font-extrabold text-center bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent mb-6">
+          <h1 className="break-words text-left text-xl font-semibold text-slate-900 sm:text-center sm:text-2xl">
             Attendance – {selectedClass?.name}
           </h1>
           <div></div> 
@@ -55,28 +55,29 @@ export default function ViewAttendance() {
 
 
         {/* Date Picker */}
-        <div className="flex justify-center mb-6">
-          <label className="mr-3 font-semibold text-gray-700">Select Date:</label>
+        <div className="mb-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-center">
+          <label className="text-sm font-semibold text-slate-700 sm:mr-3">Select Date:</label>
           <input
             type="date"
             value={date}
             onChange={(e) => setDate(e.target.value)}
-            className="border px-3 py-2 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:w-auto"
           />
         </div>
 
         {/* Content */}
         {loading ? (
-          <p className="text-center text-gray-600">Loading attendance...</p>
+          <p className="text-center text-sm text-slate-500">Loading attendance...</p>
         ) : error ? (
-          <p className="text-center text-red-500 font-semibold">{error}</p>
+          <p className="text-center text-sm font-semibold text-red-600">{error}</p>
         ) : attendanceRecords.length === 0 ? (
-          <p className="text-center text-gray-600">No attendance records found for this date.</p>
+          <p className="text-center text-sm text-slate-500">No attendance records found for this date.</p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full border-collapse rounded-xl overflow-hidden shadow-md">
+          <>
+          <div className="hidden overflow-x-auto sm:block">
+            <table className="w-full min-w-[560px] overflow-hidden rounded-lg border border-slate-200 text-sm">
               <thead>
-                <tr className="bg-gradient-to-r from-indigo-500 to-purple-500 text-white">
+                <tr className="bg-slate-100 text-slate-700">
                   <th className="px-4 py-3 text-left">Student</th>
                   <th className="px-4 py-3 text-center">Roll No</th>
                   <th className="px-4 py-3 text-center">Status</th>
@@ -86,18 +87,18 @@ export default function ViewAttendance() {
                 {attendanceRecords.map((rec, index) => (
                   <tr
                     key={rec._id}
-                    className={`transition hover:bg-gray-100 ${index % 2 === 0 ? "bg-gray-50" : "bg-white"
+                    className={`transition hover:bg-slate-50 ${index % 2 === 0 ? "bg-slate-50" : "bg-white"
                       }`}
                   >
-                    <td className="px-4 py-3 border-b">{rec.studentId?.name}</td>
-                    <td className="px-4 py-3 border-b text-center">
+                    <td className="border-b border-slate-100 px-4 py-3">{rec.studentId?.name}</td>
+                    <td className="border-b border-slate-100 px-4 py-3 text-center">
                       {rec.studentId?.rollNo}
                     </td>
-                    <td className="px-4 py-3 border-b text-center">
+                    <td className="border-b border-slate-100 px-4 py-3 text-center">
                       <span
-                        className={`px-3 py-1 rounded-full text-sm font-semibold ${rec.status === "Present"
-                            ? "bg-green-100 text-green-700"
-                            : "bg-red-100 text-red-600"
+                        className={`rounded-md px-3 py-1 text-sm font-semibold ${rec.status === "Present"
+                            ? "bg-emerald-100 text-emerald-700"
+                            : "bg-red-100 text-red-700"
                           }`}
                       >
                         {rec.status}
@@ -108,6 +109,27 @@ export default function ViewAttendance() {
               </tbody>
             </table>
           </div>
+          <div className="grid gap-3 sm:hidden">
+            {attendanceRecords.map((rec) => (
+              <div key={rec._id} className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="break-words font-semibold text-slate-950">{rec.studentId?.name}</p>
+                    <p className="mt-1 text-sm text-slate-500">Roll No: {rec.studentId?.rollNo}</p>
+                  </div>
+                  <span
+                    className={`shrink-0 rounded-md px-3 py-1 text-sm font-semibold ${rec.status === "Present"
+                        ? "bg-emerald-100 text-emerald-700"
+                        : "bg-red-100 text-red-700"
+                      }`}
+                  >
+                    {rec.status}
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+          </>
         )}
       </div>
     </div>

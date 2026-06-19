@@ -10,6 +10,12 @@ export default defineConfig({
   server: {
     host: true,       // <-- allows access from network
     port: 5173,       // optional, default is 5173
+    proxy: {
+      "/api": {
+        target: "http://localhost:5000",
+        changeOrigin: true,
+      },
+    },
   },
   build: {
     outDir: 'dist', // <-- this must match Netlify deploy directory

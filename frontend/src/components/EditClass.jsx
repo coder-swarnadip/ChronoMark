@@ -21,52 +21,52 @@ const EditClass = ({ classData, onClose, onUpdated }) => {
   };
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-black/40 backdrop-blur-sm z-50">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 p-3 sm:items-center sm:p-4">
       {/* Modal Box */}
-      <div className="bg-white/90 backdrop-blur-md p-6 rounded-2xl shadow-xl w-96 transform transition-all scale-95 animate-fadeIn">
+      <div className="w-full max-w-md rounded-lg bg-white p-5 shadow-lg sm:p-6">
         
         {/* Header */}
-        <h2 className="text-xl font-bold mb-4 bg-gradient-to-r from-blue-600 to-green-500 bg-clip-text text-transparent">
+        <h2 className="mb-4 text-xl font-semibold text-slate-900">
           Edit Class
         </h2>
 
         {/* Form */}
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <div>
-            <label className="block font-medium text-gray-700">Class Name</label>
+            <label className="block text-sm font-medium text-slate-700">Class Name</label>
             <input
               type="text"
               name="name"
               value={form.name}
               onChange={handleChange}
               required
-              className="w-full border rounded-lg px-3 py-2 mt-1 focus:ring-2 focus:ring-blue-400 outline-none"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </div>
           <div>
-            <label className="block font-medium text-gray-700">Subject</label>
+            <label className="block text-sm font-medium text-slate-700">Subject</label>
             <input
               type="text"
               name="subject"
               value={form.subject}
               onChange={handleChange}
               required
-              className="w-full border rounded-lg px-3 py-2 mt-1 focus:ring-2 focus:ring-green-400 outline-none"
+              className="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             />
           </div>
 
           {/* Buttons */}
-          <div className="flex justify-end gap-3 mt-4">
+          <div className="mt-4 grid gap-3 sm:flex sm:justify-end">
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 rounded-lg bg-gray-200 text-gray-700 hover:bg-gray-300 transition"
+              className="rounded-lg border border-slate-300 px-4 py-2 font-semibold text-slate-700 transition hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="px-4 py-2 rounded-lg bg-gradient-to-r from-blue-600 to-green-500 text-white hover:opacity-90 transition"
+              className="rounded-lg bg-indigo-600 px-4 py-2 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
             >
               Save
             </button>

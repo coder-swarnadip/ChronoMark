@@ -41,17 +41,19 @@ export default function StudentQr({ classId, studentId }) {
     return () => clearInterval(interval);
   }, [classId, studentId]);
 
-  if (loading) return <p className="text-gray-500 text-sm">Loading class info...</p>;
-  if (error) return <p className="text-red-500 text-sm">{error}</p>;
+  if (loading) return <p className="text-sm text-slate-500">Loading class info...</p>;
+  if (error) return <p className="text-sm text-red-600">{error}</p>;
 
   return (
-    <div className="p-6 bg-white shadow-xl rounded-2xl text-center max-w-xs mx-auto mt-2">
-      <h2 className="text-lg font-semibold mb-2">{classInfo.name}</h2>
-      <p className="text-gray-500 mb-4">{classInfo.subject}</p>
+    <div className="mx-auto mt-4 w-full max-w-xs rounded-lg border border-slate-200 bg-slate-50 p-4 text-center sm:p-5">
+      <h2 className="mb-1 text-base font-semibold text-slate-900">{classInfo.name}</h2>
+      <p className="mb-4 text-sm text-slate-500">{classInfo.subject}</p>
       {qrData ? (
-        <QRCode value={qrData} size={180} />
+        <div className="inline-block max-w-full rounded-lg border border-slate-200 bg-white p-3">
+          <QRCode value={qrData} size={180} className="h-auto max-w-full" />
+        </div>
       ) : (
-        <p className="text-gray-400 mt-2 text-sm">No active attendance session</p>
+        <p className="mt-2 text-sm text-slate-500">No active attendance session</p>
       )}
     </div>
   );

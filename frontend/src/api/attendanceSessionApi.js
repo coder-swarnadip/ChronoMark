@@ -1,7 +1,8 @@
 import axios from "axios";
+import { apiPath } from "./baseUrl";
 
 const API = axios.create({
-  baseURL: import.meta.env.VITE_API_URL + "/api/attendance/session",
+  baseURL: apiPath("/api/attendance/session"),
   withCredentials: true, // send cookies if needed
 });
 

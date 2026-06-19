@@ -1,10 +1,10 @@
 const mongoose = require("mongoose");
 
 const attendanceSchema = new mongoose.Schema({
-  studentId: { 
+  studentId: {
     type: mongoose.Schema.Types.ObjectId, 
-    ref: "Student", 
-    required: true 
+    ref: "Student",
+    required: true
   },
   classId: { 
     type: mongoose.Schema.Types.ObjectId, 

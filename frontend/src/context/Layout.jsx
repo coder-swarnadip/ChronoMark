@@ -11,7 +11,7 @@ const Layout = ({
   setIsAuthenticatedStudent,
 }) => {
   return (
-    <div className="flex flex-col min-h-screen relative w-full overflow-x-hidden">
+    <div className="app-shell relative flex min-h-screen w-full flex-col overflow-x-hidden text-slate-900">
       {/* Navbar */}
        <Navbar
         teacherName={teacherName}
@@ -22,11 +22,8 @@ const Layout = ({
         setIsAuthenticatedStudent={setIsAuthenticatedStudent}
       />
 
-      {/* background layer */}
-      <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-blue-500 to-green-400 -z-10"></div>
-
       {/* Main content */}
-      <main className="flex-grow w-full px-3 sm:px-6">
+      <main className="page-shell w-full flex-grow px-4 sm:px-6">
         <Outlet />
       </main>
 

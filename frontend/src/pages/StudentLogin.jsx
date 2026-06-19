@@ -37,38 +37,40 @@ export default function StudentLogin({ setIsAuthenticatedStudent, setStudentName
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-2xl p-6 max-w-sm mx-auto mt-12 border">
-      <h2 className="text-2xl font-bold mb-6 text-center text-indigo-600">
-        Student Login
-      </h2>
+    <div className="professional-panel mx-auto mt-12 w-full max-w-md overflow-hidden rounded-lg">
+      <div className="border-b border-slate-200 bg-slate-950 px-8 py-6 text-white">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-200">Student Access</p>
+        <h2 className="mt-2 text-2xl font-semibold">Sign in to ChronoMark</h2>
+      </div>
+      <div className="p-8">
 
       {error && (
-        <p className="mb-4 text-sm text-red-500 bg-red-50 p-2 rounded">{error}</p>
+        <p className="mb-4 rounded-lg border border-red-100 bg-red-50 p-3 text-sm text-red-700">{error}</p>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
           <input
             type="email"
             name="email"
             value={form.email}
             onChange={handleChange}
             placeholder="Enter your email"
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Password</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
           <input
             type="password"
             name="password"
             value={form.password}
             onChange={handleChange}
             placeholder="Enter your password"
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
@@ -76,21 +78,22 @@ export default function StudentLogin({ setIsAuthenticatedStudent, setStudentName
         <button
           type="submit"
           disabled={loading}
-          className="w-full mt-2 bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition"
+          className="mt-2 w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-400"
         >
           {loading ? "Logging in..." : "Login"}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm">
+      <p className="mt-5 text-center text-sm text-slate-600">
         Don’t have an account?{" "}
-        <Link to="/studentRegister" className="text-indigo-600 hover:underline">
+        <Link to="/studentRegister" className="font-semibold text-indigo-600 hover:text-indigo-700">
           Register
         </Link>
       </p>
 
-        <p className="text-sm text-center text-gray-600 mt-4"><Link to="/" className="hover:underline">Go back to Home</Link></p>
+        <p className="mt-4 text-center text-sm text-slate-500"><Link to="/" className="hover:text-slate-900">Go back to Home</Link></p>
 
+      </div>
     </div>
   );
 }

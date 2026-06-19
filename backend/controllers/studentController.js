@@ -64,7 +64,6 @@ exports.loginStudent = async (req, res) => {
 
     res.status(200).json({
       message: "Login successful",
-      token,
       _id: student._id,
       name: student.name,
       email: student.email,

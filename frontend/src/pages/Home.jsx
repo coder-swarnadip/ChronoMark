@@ -1,62 +1,90 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
+import { FaChalkboardTeacher, FaUserGraduate } from "react-icons/fa";
 
 const Home = ({ isAuthenticated, isAuthenticatedStudent }) => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-6 relative z-0">
-      <div className="w-full max-w-2xl text-center bg-white/70 backdrop-blur-lg rounded-3xl shadow-2xl p-8 md:p-12 transform transition-all duration-300">
-        <div className="flex flex-col items-center gap-8">
-          {/* Logo */}
-          <div className="flex items-end gap-1">
-            <span className="bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 bg-clip-text text-transparent text-5xl md:text-6xl font-extrabold tracking-tight">
-              Chrono
-            </span>
-            <span className="text-5xl md:text-6xl font-medium text-gray-800">
-              Mark
-            </span>
+    <div className="relative z-0 mx-auto flex min-h-[calc(100vh-88px)] max-w-7xl items-center px-4 py-12">
+      <div className="grid w-full gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-center">
+        <div className="professional-panel overflow-hidden rounded-lg">
+          <div className="bg-slate-950 px-8 py-10 text-white md:px-10 md:py-12">
+            <p className="text-sm font-medium uppercase tracking-[0.24em] text-indigo-200">
+              ChronoMark
+            </p>
+            <h1 className="mt-4 max-w-2xl text-5xl font-semibold tracking-tight md:text-6xl">
+              Attendance management that feels organized.
+            </h1>
+            <p className="mt-5 max-w-xl text-lg leading-8 text-slate-300">
+              A focused workspace for class attendance, student progress, QR sessions, and AI-powered insights.
+            </p>
+          </div>
+          <div className="grid gap-3 bg-white p-4 sm:grid-cols-3">
+            <div className="metric-card rounded-lg p-4">
+              <p className="text-sm font-medium text-slate-500">Track</p>
+              <p className="mt-2 text-xl font-semibold text-slate-950">Daily attendance</p>
+            </div>
+            <div className="metric-card rounded-lg p-4">
+              <p className="text-sm font-medium text-slate-500">Scan</p>
+              <p className="mt-2 text-xl font-semibold text-slate-950">QR sessions</p>
+            </div>
+            <div className="metric-card rounded-lg p-4">
+              <p className="text-sm font-medium text-slate-500">Review</p>
+              <p className="mt-2 text-xl font-semibold text-slate-950">AI insights</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="professional-panel rounded-lg p-6">
+          <div className="mb-6">
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-slate-400">Access</p>
+            <h2 className="mt-2 text-2xl font-semibold text-slate-950">Choose your workspace</h2>
           </div>
 
-          <p className="text-xl md:text-2xl text-gray-600 max-w-md mx-auto mt-4">
-            Welcome to ChronoMark, your all-in-one platform for seamless
-            attendance tracking and student management.
-          </p>
-
-          <div className="w-full h-px bg-gray-300 my-4"></div>
-
-          <h2 className="text-2xl font-semibold text-gray-700">Get Started</h2>
-
+          {/* Logo */}
           {isAuthenticated || isAuthenticatedStudent ? (
             isAuthenticated ? (
               <button
                 onClick={() => navigate("/profile")}
-                className="px-8 py-4 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105"
+                className="w-full rounded-lg bg-slate-950 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
               >
                 Go to Dashboard
               </button>
             ) : (
               <button
                 onClick={() => navigate("/studentProfile")}
-                className="px-8 py-4 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105"
+                className="w-full rounded-lg bg-slate-950 px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
               >
                 Go to Student Dashboard
               </button>
             )
           ) : (
-            <div className="flex flex-col md:flex-row gap-6 w-full justify-center">
+            <div className="grid gap-4">
               <button
                 onClick={() => navigate("/studentLogin")}
-                className="w-full md:w-auto px-8 py-4 bg-indigo-600 text-white font-semibold rounded-full shadow-lg hover:bg-indigo-700 transition duration-300 transform hover:scale-105"
+                className="group flex w-full items-center gap-4 rounded-lg border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50"
               >
-                Log in as Student
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-white">
+                  <FaUserGraduate />
+                </span>
+                <span>
+                  <span className="block font-semibold text-slate-950">Student Login</span>
+                  <span className="mt-1 block text-sm text-slate-500">View attendance, QR, and subject progress.</span>
+                </span>
               </button>
 
               <button
                 onClick={() => navigate("/login")}
-                className="w-full md:w-auto px-8 py-4 bg-pink-600 text-white font-semibold rounded-full shadow-lg hover:bg-pink-700 transition duration-300 transform hover:scale-105"
+                className="group flex w-full items-center gap-4 rounded-lg border border-slate-200 bg-white p-4 text-left shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50"
               >
-                Log in as Teacher
+                <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-slate-100 text-slate-700 group-hover:bg-white">
+                  <FaChalkboardTeacher />
+                </span>
+                <span>
+                  <span className="block font-semibold text-slate-950">Teacher Login</span>
+                  <span className="mt-1 block text-sm text-slate-500">Manage classes, sessions, and attendance records.</span>
+                </span>
               </button>
             </div>
           )}

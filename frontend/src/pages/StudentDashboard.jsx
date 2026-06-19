@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { getStudentProfile } from "../api/studentApi";
-import { FaUser, FaIdCard, FaGraduationCap, FaChalkboardTeacher } from "react-icons/fa";
+import { FaCalendarCheck, FaChalkboardTeacher, FaChartLine, FaGraduationCap, FaIdCard, FaUser } from "react-icons/fa";
 import StudentQr from "../components/StudentQr";
+import AIChat from "../components/AIChat";
 
 export default function StudentProfile() {
   const [student, setStudent] = useState(null);
@@ -25,131 +26,195 @@ export default function StudentProfile() {
   }, []);
 
   const getAttendanceColor = (percentage) => {
-    if (percentage >= 85) return "bg-green-500";
-    if (percentage >= 75) return "bg-yellow-500";
-    return "bg-red-500";
+    if (percentage >= 85) return "bg-emerald-500";
+    if (percentage >= 75) return "bg-amber-500";
+    return "bg-rose-500";
+  };
+
+  // 🔥 Smart Warning Logic
+  const getLowSubjects = () => {
+    if (!student?.classes) return [];
+
+    return student.classes.filter(cls => {
+      const percent =
+        cls.attendance.totalClasses === 0
+          ? 0
+          : (cls.attendance.attendedClasses / cls.attendance.totalClasses) * 100;
+
+      return percent < 75;
+    });
   };
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center">
-          <svg className="animate-spin h-10 w-10 text-indigo-500 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-          </svg>
-          <p className="mt-4 text-gray-600">Loading profile...</p>
-        </div>
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <p className="text-sm font-medium text-slate-500">Loading profile...</p>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-screen">
-        <div className="text-center p-6 bg-white shadow-md rounded-lg">
-          <p className="text-red-500 font-semibold text-lg">{error}</p>
-        </div>
+      <div className="flex min-h-[60vh] items-center justify-center">
+        <p className="rounded-lg border border-red-100 bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>
       </div>
     );
   }
 
+  const lowSubjects = getLowSubjects();
+  const totalClasses = student?.classes?.reduce(
+    (sum, cls) => sum + cls.attendance.totalClasses,
+    0
+  ) || 0;
+  const attendedClasses = student?.classes?.reduce(
+    (sum, cls) => sum + cls.attendance.attendedClasses,
+    0
+  ) || 0;
+  const overallPercentage = totalClasses
+    ? (attendedClasses / totalClasses) * 100
+    : 0;
+
   return (
-    <div className="p-8 max-w-2xl mx-auto my-12 bg-white shadow-xl rounded-3xl border border-gray-200">
+    <div className="mx-auto my-6 w-full max-w-5xl sm:my-10">
+
+      {/* 🔥 Warning Banner */}
+      {lowSubjects.length > 0 && (
+        <div className="mb-6 rounded-lg border border-red-100 bg-red-50 p-4 text-sm font-medium text-red-700 shadow-sm">
+          You have low attendance in:{" "}
+          <strong>{lowSubjects.map(s => s.subject).join(", ")}</strong>
+        </div>
+      )}
+
       {/* Profile Card */}
-      <div className="bg-gray-50 p-6 rounded-2xl border border-gray-100 mb-8">
-        <div className="flex items-center space-x-4 mb-4">
-          <div className="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600">
-            <FaUser className="h-8 w-8" />
-          </div>
-          <div>
-            <p className="text-2xl font-bold text-gray-900">{student?.name}</p>
-            <p className="text-sm text-gray-500">{student?.email}</p>
+      <div className="professional-panel mb-8 overflow-hidden rounded-lg">
+        <div className="bg-slate-950 px-4 py-6 text-white sm:px-6 sm:py-7">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex min-w-0 items-start gap-3 sm:items-center sm:gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/10 text-indigo-200 sm:h-14 sm:w-14">
+                <FaUser className="h-7 w-7" />
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs font-medium uppercase tracking-[0.2em] text-indigo-200 sm:text-sm sm:tracking-[0.22em]">Student Dashboard</p>
+                <p className="mt-2 break-words text-2xl font-semibold tracking-tight sm:text-3xl">{student?.name}</p>
+                <p className="mt-1 break-all text-sm text-slate-300">{student?.email}</p>
+              </div>
+            </div>
+            <div className="rounded-lg border border-white/10 bg-white/10 px-4 py-3 sm:text-right">
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-slate-300">Overall</p>
+              <p className="mt-1 text-3xl font-semibold">{overallPercentage.toFixed(1)}%</p>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-gray-700">
-          <div className="flex items-center gap-2">
-            <FaIdCard className="text-gray-500" />
-            <span className="font-semibold">Roll No:</span> {student?.rollNo}
-          </div>
-          {student?.classes?.length > 0 && (
-            <div className="flex items-center gap-2">
-              <FaGraduationCap className="text-gray-500" />
-              <span className="font-semibold">Classes Enrolled:</span> {student.classes.length}
+        <div className="grid gap-3 bg-white p-3 sm:grid-cols-2 sm:p-4 lg:grid-cols-4">
+          <div className="metric-card rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-500">Roll No</p>
+              <FaIdCard className="text-indigo-500" />
             </div>
-          )}
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{student?.rollNo}</p>
+          </div>
+          <div className="metric-card rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-500">Classes</p>
+              <FaGraduationCap className="text-emerald-500" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{student?.classes?.length}</p>
+          </div>
+          <div className="metric-card rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-500">Present</p>
+              <FaCalendarCheck className="text-indigo-500" />
+            </div>
+            <p className="mt-3 text-2xl font-semibold text-slate-950">{attendedClasses}/{totalClasses}</p>
+          </div>
+          <div className="metric-card rounded-lg p-4">
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-medium text-slate-500">Status</p>
+              <FaChartLine className="text-amber-500" />
+            </div>
+            <p className="mt-3 text-lg font-semibold text-slate-950">
+              {overallPercentage >= 75 ? "On Track" : "Needs Focus"}
+            </p>
+          </div>
         </div>
       </div>
 
-      {/* Enrolled Classes */}
-      <div>
-        <h2 className="text-xl font-bold text-gray-800 mb-4">Enrolled Classes & Attendance</h2>
+      {/* Classes */}
+      <div className="professional-panel rounded-lg p-4 sm:p-6">
+        <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-sm font-medium uppercase tracking-[0.18em] text-slate-400">Attendance Detail</p>
+            <h2 className="mt-1 text-xl font-semibold text-slate-950 sm:text-2xl">Your Classes</h2>
+          </div>
+        </div>
+
         {student?.classes?.length > 0 ? (
-          <ul className="space-y-4">
+          <ul className="grid gap-4">
             {student.classes.map((cls) => {
               const percentage =
                 cls.attendance.totalClasses === 0
                   ? 0
-                  : ((cls.attendance.attendedClasses / cls.attendance.totalClasses) * 100).toFixed(2);
-              const attendanceColorClass = getAttendanceColor(percentage);
+                  : (cls.attendance.attendedClasses / cls.attendance.totalClasses) * 100;
+
+              const color = getAttendanceColor(percentage);
 
               return (
-                <li key={cls._id} className="p-5 bg-white rounded-xl shadow-sm border border-gray-100 hover:shadow-lg transition-shadow">
-                  <div className="flex items-center justify-between mb-2">
-                    <p className="font-semibold text-lg text-gray-800">
-                      <FaChalkboardTeacher className="inline-block mr-2 text-gray-500" />
+                <li key={cls._id} className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm transition hover:border-indigo-200 sm:p-5">
+
+                  <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+                    <p className="break-words text-base font-semibold text-slate-900 sm:text-lg">
+                      <FaChalkboardTeacher className="mr-2 inline shrink-0 text-slate-400" />
                       {cls.name}
                     </p>
-                    <div className="flex items-center gap-2">
+
+                    <div className="flex items-center justify-between gap-2 sm:justify-end">
                       <button
-                        className="px-4 py-1 bg-blue-500 text-white rounded-full text-sm font-medium hover:bg-blue-600 transition"
-                        onClick={() => setActiveQrClassId(activeQrClassId === cls._id ? null : cls._id)}
+                        onClick={() =>
+                          setActiveQrClassId(activeQrClassId === cls._id ? null : cls._id)
+                        }
+                        className="rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
                       >
-                        Show QR
+                        QR
                       </button>
-                      <span className={`text-sm font-bold ${attendanceColorClass.replace('bg', 'text')}`}>
-                        {percentage}%
+
+                      <span className={`font-bold ${color.replace("bg", "text")}`}>
+                        {percentage.toFixed(1)}%
                       </span>
                     </div>
                   </div>
-                  <p className="text-sm text-gray-500 mb-3">Subject: {cls.subject}</p>
+
+                  <p className="text-sm text-slate-500">Subject: {cls.subject}</p>
 
                   {activeQrClassId === cls._id && (
                     <StudentQr classId={cls._id} studentId={student._id} />
                   )}
 
-                  {/* Attendance Progress Bar */}
-                  <div className="relative pt-1 mt-4">
-                    <div className="flex mb-2 items-center justify-between">
-                      <div>
-                        <span className="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full bg-indigo-200 text-indigo-600">
-                          Attendance
-                        </span>
-                      </div>
-                      <div className="text-right">
-                        <span className="text-xs font-semibold inline-block text-gray-600">
-                          {cls.attendance.attendedClasses} / {cls.attendance.totalClasses}
-                        </span>
-                      </div>
-                    </div>
-                    <div className="overflow-hidden h-2 mb-4 text-xs flex rounded bg-gray-200">
-                      <div
-                        style={{ width: `${percentage}%` }}
-                        className={`shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center ${attendanceColorClass}`}
-                      ></div>
-                    </div>
+                  {/* Progress */}
+                  <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      style={{ width: `${percentage}%` }}
+                      className={`${color} h-full rounded-full`}
+                    ></div>
                   </div>
+
+                  {/* 🔥 Smart Suggestion */}
+                  {percentage < 75 && (
+                    <p className="mt-2 text-xs font-medium text-red-600">
+                      Attend more classes to reach 75%
+                    </p>
+                  )}
                 </li>
               );
             })}
           </ul>
         ) : (
-          <div className="text-center py-10 bg-gray-50 rounded-lg">
-            <p className="text-gray-500 italic">You are not enrolled in any classes yet.</p>
-          </div>
+          <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">No classes found.</p>
         )}
       </div>
+
+      {/* 🤖 AI Assistant */}
+      <AIChat student={student} />
     </div>
   );
 }

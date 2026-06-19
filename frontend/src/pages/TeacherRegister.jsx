@@ -22,66 +22,71 @@ export default function TeacherRegister() {
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-2xl p-6 max-w-sm mx-auto mt-12 border">
-      <h2 className="text-2xl font-bold mb-6 text-center text-indigo-600">Teacher Register</h2>
+    <div className="professional-panel mx-auto mt-12 w-full max-w-md overflow-hidden rounded-lg">
+      <div className="border-b border-slate-200 bg-slate-950 px-8 py-6 text-white">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-200">Teacher Access</p>
+        <h2 className="mt-2 text-2xl font-semibold">Create teacher account</h2>
+      </div>
+      <div className="p-8">
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Name</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Name</label>
           <input
             name="name"
             placeholder="Enter your name"
             value={form.name}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
           <input
             name="email"
             type="email"
             placeholder="Enter your email"
             value={form.email}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Password</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
           <input
             name="password"
             type="password"
             placeholder="Enter your password"
             value={form.password}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <button
           type="submit"
-          className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition"
+          className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white shadow-sm transition hover:bg-indigo-700"
         >
           Register
         </button>
       </form>
 
       {/* Already have account link */}
-      <p className="text-sm text-center text-gray-600 mt-4">
+      <p className="mt-5 text-center text-sm text-slate-600">
         Already have an account?{" "}
-        <Link to="/login" className="text-indigo-600 hover:underline">
+        <Link to="/login" className="font-semibold text-indigo-600 hover:text-indigo-700">
           Login
         </Link>
       </p>
 
 
-        <p className="text-sm text-center text-gray-600 mt-4"><Link to="/home" className="hover:underline">Go back to Home</Link></p>
+        <p className="mt-4 text-center text-sm text-slate-500"><Link to="/home" className="hover:text-slate-900">Go back to Home</Link></p>
 
+      </div>
     </div>
 
   );

@@ -3,26 +3,26 @@
   
   const ConfirmDelete = ({ message, onConfirm, onCancel }) => {
     return (
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gray-900 bg-opacity-75">
-        <div className="bg-white rounded-2xl p-8 shadow-2xl w-full max-w-sm transform transition-all duration-300 scale-100">
-          <div className="flex justify-between items-start mb-4">
-            <FaExclamationCircle className="text-red-500 w-10 h-10 mr-4" />
-            <h3 className="text-xl font-bold text-gray-800 flex-grow">Confirm Action</h3>
-            <button onClick={onCancel} className="text-gray-400 hover:text-gray-600 transition-colors">
+      <div className="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/60 p-3 sm:items-center sm:p-4">
+        <div className="w-full max-w-sm rounded-lg bg-white p-5 shadow-lg sm:p-6">
+          <div className="mb-4 flex items-start justify-between">
+            <FaExclamationCircle className="mr-4 h-9 w-9 text-rose-600" />
+            <h3 className="flex-grow text-xl font-semibold text-slate-900">Confirm Action</h3>
+            <button onClick={onCancel} className="text-slate-400 transition-colors hover:text-slate-600">
               <FaTimes className="w-5 h-5" />
             </button>
           </div>
-          <p className="text-gray-600 text-center mb-6">{message}</p>
-          <div className="flex justify-end space-x-4">
+          <p className="mb-6 text-center text-sm leading-6 text-slate-600">{message}</p>
+          <div className="grid gap-3 sm:flex sm:justify-end">
             <button
               onClick={onCancel}
-              className="px-6 py-2 border border-gray-300 rounded-full text-gray-700 font-semibold hover:bg-gray-100 transition-colors"
+              className="rounded-lg border border-slate-300 px-5 py-2 font-semibold text-slate-700 transition-colors hover:bg-slate-50"
             >
               Cancel
             </button>
             <button
               onClick={onConfirm}
-              className="px-6 py-2 bg-red-600 hover:bg-red-700 text-white font-semibold rounded-full shadow-md transition-colors"
+              className="rounded-lg bg-rose-600 px-5 py-2 font-semibold text-white shadow-sm transition-colors hover:bg-rose-700"
             >
               Delete
             </button>

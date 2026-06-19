@@ -49,22 +49,22 @@ export default function ClassPage() {
         }
     }, [id, selectedClass]);
 
-    if (!selectedClass) return <p className="text-center mt-10">Loading class info...</p>;
+    if (!selectedClass) return <p className="mt-10 text-center text-sm font-medium text-slate-500">Loading class info...</p>;
 
     return (
-        <div className="flex justify-center p-4 sm:p-6">
-            <div className="w-full max-w-4xl bg-white/90 backdrop-blur-md rounded-2xl shadow-lg p-4 sm:p-6">
+        <div className="flex justify-center py-6 sm:py-8">
+            <div className="w-full max-w-4xl rounded-lg border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
 
-                <div className="flex items-center justify-between mb-6 pb-4 border-b border-gray-200">
+                <div className="mb-6 grid gap-3 border-b border-slate-200 pb-4 sm:grid-cols-[auto_1fr_auto] sm:items-center">
                     <button
                         onClick={() => navigate(-1)}
-                        className="flex items-center text-gray-600 hover:text-indigo-600 transition"
+                        className="flex items-center text-sm font-semibold text-slate-600 transition hover:text-indigo-600"
                     >
                         <FaArrowLeft className="mr-2" />
                         <span className="font-semibold">Back</span>
                     </button>
                     {/* Class Title */}
-                    <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-800 mb-6 text-center">
+                    <h1 className="break-words text-left text-2xl font-semibold text-slate-900 sm:text-center sm:text-3xl">
                         {selectedClass.name}
                     </h1>
                     <div></div> 
@@ -73,17 +73,17 @@ export default function ClassPage() {
 
 
                 {/* Action Buttons */}
-                <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center mb-6">
+                <div className="mb-6 flex flex-col flex-wrap justify-center gap-3 sm:flex-row">
                     <button
                         onClick={handleAddStudent}
-                        className="bg-blue-500 hover:bg-blue-600 text-white px-5 py-3 rounded-lg shadow transition flex items-center justify-center gap-2 w-full sm:w-auto"
+                        className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 sm:w-auto"
                     >
                         <FaPlus />
                         Add Student
                     </button>
                     <button
                         onClick={handleTakeAttendance}
-                        className="bg-green-500 hover:bg-green-600 text-white px-5 py-3 rounded-lg shadow transition flex items-center justify-center gap-2 w-full sm:w-auto"
+                        className="flex w-full items-center justify-center gap-2 rounded-lg bg-indigo-600 px-5 py-2.5 font-semibold text-white shadow-sm transition hover:bg-indigo-700 sm:w-auto"
                     >
                         <FaCheck />
                         Take Attendance
@@ -94,7 +94,7 @@ export default function ClassPage() {
                             if (!selectedClass) return alert("No class selected!");
                             navigate("/auto-attendance", { state: { selectedClass } });
                         }}
-                        className="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-3 rounded-lg shadow transition flex items-center justify-center gap-2 w-full sm:w-auto"
+                        className="flex w-full items-center justify-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-5 py-2.5 font-semibold text-amber-800 transition hover:bg-amber-100 sm:w-auto"
                     >
                         <FaCheck />
                         Auto Attendance
@@ -106,7 +106,7 @@ export default function ClassPage() {
                             if (!selectedClass) return alert("No class selected!");
                             navigate("/view-attendance", { state: { selectedClass } });
                         }}
-                        className="bg-purple-500 hover:bg-purple-600 text-white px-5 py-3 rounded-lg shadow transition flex items-center justify-center gap-2 w-full sm:w-auto"
+                        className="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2.5 font-semibold text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 sm:w-auto"
                     >
                         <FaChartBar />
                         View Attendance
@@ -114,18 +114,18 @@ export default function ClassPage() {
                 </div>
 
                 {/* Students List */}
-                <h2 className="text-lg sm:text-xl font-bold mb-4 text-gray-700">Students</h2>
+                <h2 className="mb-4 text-lg font-semibold text-slate-900 sm:text-xl">Students</h2>
                 {students.length === 0 ? (
-                    <p className="text-gray-600 text-center">No students enrolled yet.</p>
+                    <p className="rounded-lg border border-slate-200 bg-slate-50 p-4 text-center text-sm text-slate-500">No students enrolled yet.</p>
                 ) : (
-                    <ul className="divide-y divide-gray-200 bg-white rounded-xl shadow overflow-hidden">
+                    <ul className="overflow-hidden rounded-lg border border-slate-200 bg-white">
                         {students.map((s) => (
                             <li
                                 key={s._id}
-                                className="py-3 px-4 flex flex-col sm:flex-row justify-between items-start sm:items-center hover:bg-gray-50 transition"
+                                className="flex flex-col items-start justify-between border-b border-slate-100 px-4 py-3 transition last:border-b-0 hover:bg-slate-50 sm:flex-row sm:items-center"
                             >
-                                <span className="font-medium text-gray-800 mb-2 sm:mb-0">
-                                    {s.name} <span className="text-gray-500">({s.rollNo})</span>
+                                <span className="mb-2 font-medium text-slate-900 sm:mb-0">
+                                    {s.name} <span className="text-sm text-slate-500">({s.rollNo})</span>
                                 </span>
                                 <button
                                     onClick={async () => {
@@ -142,7 +142,7 @@ export default function ClassPage() {
                                             alert("Failed to remove student");
                                         }
                                     }}
-                                    className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg shadow transition w-full sm:w-auto"
+                                    className="w-full rounded-lg bg-rose-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-rose-700 sm:w-auto"
                                 >
                                     Remove
                                 </button>
@@ -153,7 +153,7 @@ export default function ClassPage() {
 
                 {/* Modal */}
                 {showStudentList && (
-                     <div className="fixed inset-0 flex justify-center items-center z-50 bg-black/40 backdrop-blur-sm px-3">
+                     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 px-3">
                             <StudentList
                                 classId={selectedClass._id}
                                 onClose={() => setShowStudentList(false)}

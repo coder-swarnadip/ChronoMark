@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const Student = require("../models/Student");
+
 // Middleware to authenticate student using JWT
 const authStudent = async (req, res, next) => {
   try {

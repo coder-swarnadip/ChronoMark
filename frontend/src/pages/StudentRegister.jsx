@@ -33,67 +33,69 @@ export default function StudentRegister() {
   };
 
   return (
-    <div className="bg-white shadow-lg rounded-2xl p-6 max-w-sm mx-auto mt-12 border">
-      <h2 className="text-2xl font-bold mb-6 text-center text-indigo-600">
-        Student Register
-      </h2>
+    <div className="professional-panel mx-auto mt-12 w-full max-w-md overflow-hidden rounded-lg">
+      <div className="border-b border-slate-200 bg-slate-950 px-8 py-6 text-white">
+        <p className="text-xs font-semibold uppercase tracking-[0.22em] text-indigo-200">Student Access</p>
+        <h2 className="mt-2 text-2xl font-semibold">Create student account</h2>
+      </div>
+      <div className="p-8">
 
       {error && (
-        <p className="mb-4 text-sm text-red-500 bg-red-50 p-2 rounded">{error}</p>
+        <p className="mb-4 rounded-lg border border-red-100 bg-red-50 p-3 text-sm text-red-700">{error}</p>
       )}
       {success && (
-        <p className="mb-4 text-sm text-green-600 bg-green-50 p-2 rounded">
+        <p className="mb-4 rounded-lg border border-emerald-100 bg-emerald-50 p-3 text-sm text-emerald-700">
           {success}
         </p>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-sm font-medium mb-1">Name</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Name</label>
           <input
             name="name"
             placeholder="Enter your name"
             value={form.name}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Roll Number</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Roll Number</label>
           <input
             name="rollNo"
             placeholder="Enter roll number"
             value={form.rollNo}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Email</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
           <input
             name="email"
             type="email"
             placeholder="Enter your email"
             value={form.email}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Password</label>
+          <label className="mb-1.5 block text-sm font-medium text-slate-700">Password</label>
           <input
             name="password"
             type="password"
             placeholder="Enter password"
             value={form.password}
             onChange={handleChange}
-            className="w-full px-3 py-2 border rounded-lg focus:ring focus:ring-indigo-200 outline-none"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2.5 text-slate-900 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
             required
           />
         </div>
@@ -101,21 +103,22 @@ export default function StudentRegister() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition"
+          className="w-full rounded-lg bg-indigo-600 py-2.5 font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-400"
         >
           {loading ? "Registering..." : "Register"}
         </button>
       </form>
 
-      <p className="mt-4 text-center text-sm">
+      <p className="mt-5 text-center text-sm text-slate-600">
         Already have an account?{" "}
-        <Link to="/studentLogin" className="text-indigo-600 hover:underline">
+        <Link to="/studentLogin" className="font-semibold text-indigo-600 hover:text-indigo-700">
           Login
         </Link>
       </p>
 
-        <p className="text-sm text-center text-gray-600 mt-4"><Link to="/home" className="hover:underline">Go back to Home</Link></p>
+        <p className="mt-4 text-center text-sm text-slate-500"><Link to="/home" className="hover:text-slate-900">Go back to Home</Link></p>
 
+      </div>
     </div>
   );
 }
